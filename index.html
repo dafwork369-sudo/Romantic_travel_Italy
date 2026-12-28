@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>John Doe Travel | Romantic Getaways in Italy</title>
+<meta name="claude:search" content="Travel agency website for romantic getaways in Italy by advisor John Doe. Browse couple trip ideas, hotel picks and destinations such as Tuscany, the Amalfi Coast, Venice and Lake Como, then send an enquiry form. Clean, elegant cream and rose design.">
+<style>
+  :root {
+    --rose: #b5476b;
+    --wine: #5a1e2e;
+    --cream: #fdf8f3;
+    --gold: #c9a227;
+    --ink: #2b2226;
+    --muted: #6d5f66;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: Georgia, "Times New Roman", serif; color: var(--ink); background: var(--cream); line-height: 1.6; }
+  h1, h2, h3 { font-weight: normal; line-height: 1.2; }
+  a { color: var(--rose); }
+  img { max-width: 100%; }
+
+  header { position: sticky; top: 0; z-index: 10; background: rgba(90,30,46,0.97); color: #fff; }
+  nav { max-width: 1100px; margin: auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 14px 24px; gap: 12px; }
+  .logo { font-size: 1.4rem; letter-spacing: 1px; color: #fff; text-decoration: none; }
+  .logo span { color: var(--gold); }
+  nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 18px; }
+  nav a { color: #f5e6ea; text-decoration: none; font-size: 0.95rem; }
+  nav a:hover { color: var(--gold); }
+
+  .hero {
+    min-height: 82vh; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; padding: 40px 24px;
+    background: linear-gradient(rgba(60,20,35,0.55), rgba(60,20,35,0.65)),
+      linear-gradient(135deg, #c86b85 0%, #8e3b5b 40%, #3b1a2a 100%);
+  }
+  .hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); margin-bottom: 16px; }
+  .hero p { font-size: 1.15rem; max-width: 640px; margin: 0 auto 28px; color: #f8e9ee; }
+  .btn { display: inline-block; background: var(--gold); color: var(--wine); padding: 12px 28px; border-radius: 30px; text-decoration: none; font-weight: bold; letter-spacing: 0.5px; }
+  .btn:hover { background: #e0b93a; }
+
+  section { padding: 80px 24px; }
+  .wrap { max-width: 1100px; margin: auto; }
+  .eyebrow { text-transform: uppercase; letter-spacing: 3px; font-size: 0.8rem; color: var(--rose); margin-bottom: 10px; font-family: Arial, sans-serif; }
+  .section-title { font-size: clamp(1.8rem, 4vw, 2.6rem); color: var(--wine); margin-bottom: 14px; }
+  .lead { color: var(--muted); max-width: 680px; margin-bottom: 40px; font-size: 1.05rem; }
+  .alt { background: #fff; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 26px; }
+  .card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 22px rgba(90,30,46,0.08); border: 1px solid #f1e3e8; }
+  .alt .card { background: var(--cream); }
+  .card .img { height: 170px; display: flex; align-items: flex-end; padding: 16px; color: #fff; font-size: 1.2rem; }
+  .card .body { padding: 22px; }
+  .card h3 { color: var(--wine); font-size: 1.35rem; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: 0.97rem; }
+  .tag { display: inline-block; margin-top: 12px; font-family: Arial, sans-serif; font-size: 0.8rem; color: var(--rose); letter-spacing: 1px; text-transform: uppercase; }
+
+  .g1 { background: linear-gradient(135deg, #e0859f, #8e3b5b); }
+  .g2 { background: linear-gradient(135deg, #f0c27a, #c9692e); }
+  .g3 { background: linear-gradient(135deg, #7fb7c9, #2f5d74); }
+  .g4 { background: linear-gradient(135deg, #b8a1d9, #5b3d7a); }
+  .g5 { background: linear-gradient(135deg, #9fd3a6, #2f6b4a); }
+  .g6 { background: linear-gradient(135deg, #f3a6a0, #a84a4a); }
+
+  .price { font-family: Arial, sans-serif; color: var(--wine); font-weight: bold; margin-top: 10px; }
+  .stars { color: var(--gold); letter-spacing: 2px; }
+
+  .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 50px; align-items: center; }
+  .quote { font-size: 1.4rem; font-style: italic; color: var(--wine); border-left: 4px solid var(--gold); padding-left: 22px; }
+  .bullets { list-style: none; margin-top: 18px; }
+  .bullets li { padding: 8px 0 8px 28px; position: relative; color: var(--muted); }
+  .bullets li::before { content: "\2665"; color: var(--rose); position: absolute; left: 0; }
+
+  .dest-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .dest { background: #fff; border-radius: 12px; padding: 20px; border-left: 5px solid var(--rose); box-shadow: 0 4px 14px rgba(0,0,0,0.05); }
+  .dest h3 { color: var(--wine); font-size: 1.15rem; margin-bottom: 4px; }
+  .dest small { color: var(--muted); font-family: Arial, sans-serif; }
+
+  form { display: grid; gap: 16px; max-width: 620px; }
+  label { font-family: Arial, sans-serif; font-size: 0.9rem; color: var(--muted); display: grid; gap: 6px; }
+  input, select, textarea { font: inherit; padding: 12px 14px; border: 1px solid #e3cfd6; border-radius: 8px; background: #fff; color: var(--ink); }
+  textarea { min-height: 120px; resize: vertical; }
+  button { cursor: pointer; border: none; font: inherit; }
+  .contact-box { display: grid; gap: 14px; font-family: Arial, sans-serif; color: var(--muted); }
+  .contact-box strong { color: var(--wine); }
+  .thanks { display: none; background: #e8f5e9; color: #2e5b33; padding: 14px; border-radius: 8px; }
+
+  footer { background: var(--wine); color: #f5e6ea; text-align: center; padding: 34px 24px; font-family: Arial, sans-serif; font-size: 0.9rem; }
+  footer .logo { display: block; margin-bottom: 8px; font-family: Georgia, serif; }
+
+  @media (max-width: 640px) {
+    .hero { min-height: 70vh; }
+    section { padding: 60px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#home" class="logo">John Doe <span>Travel</span></a>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#getaways">Getaways</a></li>
+      <li><a href="#hotels">Hotels</a></li>
+      <li><a href="#destinations">Destinations</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HOME -->
+<div class="hero" id="home">
+  <div>
+    <p class="eyebrow" style="color:#f0d98a">Romantic travel in Italy</p>
+    <h1>Your Italian Love Story Starts Here</h1>
+    <p>Hand-planned getaways for two. Sunsets over the Amalfi Coast, candlelit dinners in Tuscany, and gondola rides in Venice, all designed around the two of you.</p>
+    <a href="#contact" class="btn">Plan Our Escape</a>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Welcome</p>
+      <h2 class="section-title">Hi, I'm John Doe</h2>
+      <p class="lead" style="margin-bottom:0">For more than ten years I have helped couples fall in love with Italy all over again. I know the quiet villages, the best wine cellars, and the hotels with the best views. Tell me what you love, and I will build a trip that feels like yours.</p>
+      <ul class="bullets">
+        <li>Private, tailor-made itineraries for two</li>
+        <li>Handpicked boutique and luxury hotels</li>
+        <li>Romantic extras: private tours, wine tastings, special dinners</li>
+        <li>Help from first idea to the last goodbye</li>
+      </ul>
+    </div>
+    <div>
+      <p class="quote">"Italy is not a place you visit. It is a place that stays with you, especially when you share it with someone you love."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ROMANTIC GETAWAYS -->
+<section id="getaways" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">Romantic Getaways</p>
+    <h2 class="section-title">Trips Made for Two</h2>
+    <p class="lead">Pick a mood, and I will shape the rest. Each idea can be changed to fit your dates, budget, and dreams.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="img g1">Honeymoon Dream</div>
+        <div class="body">
+          <h3>Amalfi Coast Honeymoon</h3>
+          <p>Seven nights in Positano and Ravello. Boat trips to hidden coves, cliffside dinners, and a private cooking class with a local chef.</p>
+          <p class="price">From $6,500 per couple</p>
+          <span class="tag">10 days · Sea &amp; Cliffs</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="img g2">Slow Romance</div>
+        <div class="body">
+          <h3>Tuscany Wine &amp; Wander</h3>
+          <p>Stay on a hilltop estate near Siena. Vineyard lunches, a hot-air balloon ride over the countryside, and a sunset drive through the cypress roads.</p>
+          <p class="price">From $5,200 per couple</p>
+          <span class="tag">7 days · Wine &amp; Hills</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="img g3">City of Canals</div>
+        <div class="body">
+          <h3>Venice in Love</h3>
+          <p>Stay near St. Mark's Square. A private gondola at dusk, a late-night stroll with no crowds, and a dinner on a quiet canal terrace.</p>
+          <p class="price">From $4,300 per couple</p>
+          <span class="tag">4 days · Canals &amp; Art</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="img g4">Lakeside Escape</div>
+        <div class="body">
+          <h3>Lake Como Retreat</h3>
+          <p>Villa stay on the water with a private boat to Bellagio. Spa afternoons and a champagne dinner on a terrace above the lake.</p>
+          <p class="price">From $5,800 per couple</p>
+          <span class="tag">5 days · Lake &amp; Spa</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="img g5">Coast &amp; Colors</div>
+        <div class="body">
+          <h3>Cinque Terre Hiking Love</h3>
+          <p>Walk the colorful fishing villages on a gentle trail. Stay in a seaside room, enjoy fresh seafood, and end with a boat ride at sunset.</p>
+          <p class="price">From $3,900 per couple</p>
+          <span class="tag">6 days · Hiking &amp; Sea</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="img g6">Sun &amp; Sea</div>
+        <div class="body">
+          <h3>Sicily Sunset Getaway</h3>
+          <p>Explore Taormina and Mount Etna. Stay in a sea-view suite, taste local wines, and watch the sunset over the Ionian Sea.</p>
+          <p class="price">From $4,700 per couple</p>
+          <span class="tag">7 days · Sun &amp; Volcano</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOTELS -->
+<section id="hotels">
+  <div class="wrap">
+    <p class="eyebrow">Hotels</p>
+    <h2 class="section-title">Romantic Stays We Love</h2>
+    <p class="lead">Sample properties shown for layout. Final hotel names, prices and details are confirmed when you book.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="img g1">Positano</div>
+        <div class="body">
+          <h3>Sample Cliffside Suite</h3>
+          <p class="stars">★★★★★</p>
+          <p>Ocean-view room, infinity pool, and a private terrace for breakfast.</p>
+          <p class="price">From $720 per night</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="img g2">Tuscany</div>
+        <div class="body">
+          <h3>Sample Hilltop Estate</h3>
+          <p class="stars">★★★★☆</p>
+          <p>Stone farmhouse with a vineyard view, wine cellar tasting, and an outdoor pool.</p>
+          <p class="price">From $480 per night</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="img g3">Venice</div>
+        <div class="body">
+          <h3>Sample Canal Palazzo</h3>
+          <p class="stars">★★★★★</p>
+          <p>Historic palace on the Grand Canal with a candlelit rooftop dinner.</p>
+          <p class="price">From $650 per night</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="img g4">Lake Como</div>
+        <div class="body">
+          <h3>Sample Lakeside Villa</h3>
+          <p class="stars">★★★★★</p>
+          <p>Private dock, spa suite, and a boat to the village for dinner.</p>
+          <p class="price">From $890 per night</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section id="destinations" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">Destinations</p>
+    <h2 class="section-title">Where Romance Lives in Italy</h2>
+    <p class="lead">Every region has its own charm. Here are the places I recommend most for couples.</p>
+    <div class="dest-list">
+      <div class="dest"><h3>Tuscany</h3><small>Florence · Siena · San Gimignano</small><p>Rolling hills, vineyards, and art.</p></div>
+      <div class="dest"><h3>Amalfi Coast</h3><small>Positano · Ravello · Amalfi</small><p>Cliffs, lemon groves, and blue sea.</p></div>
+      <div class="dest"><h3>Venice</h3><small>Canals · Islands · Lagoon</small><p>Gondolas, glass, and quiet evenings.</p></div>
+      <div class="dest"><h3>Lake Como</h3><small>Bellagio · Varenna · Menaggio</small><p>Villas, boats, and mountain views.</p></div>
+      <div class="dest"><h3>Cinque Terre</h3><small>Riomaggiore · Vernazza · Manarola</small><p>Colorful villages above the sea.</p></div>
+      <div class="dest"><h3>Sicily</h3><small>Taormina · Mount Etna · Syracuse</small><p>Volcano views and sunset terraces.</p></div>
+      <div class="dest"><h3>Puglia</h3><small>Ostuni · Alberobello · Lecce</small><p>White towns, olive trees, and seafood.</p></div>
+      <div class="dest"><h3>Rome</h3><small>Trastevere · Vatican · Forum</small><p>History, fountains, and long dinners.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h2 class="section-title">Let's Plan Your Italian Escape</h2>
+      <p class="lead">Tell me your dates, your budget, and what makes you two happy. I will reply within one business day.</p>
+      <div class="contact-box">
+        <div><strong>John Doe</strong>, Travel Advisor</div>
+        <div><strong>Email:</strong> hello@johndoetravel.example</div>
+        <div><strong>Phone:</strong> +1 (555) 000-0000</div>
+        <div><strong>Hours:</strong> Mon–Fri, 9am–6pm</div>
+      </div>
+    </div>
+    <div>
+      <form id="enquiry" onsubmit="event.preventDefault(); this.reset(); document.getElementById('thanks').style.display='block';">
+        <label>Your name
+          <input type="text" name="name" required>
+        </label>
+        <label>Email
+          <input type="email" name="email" required>
+        </label>
+        <label>Preferred destination
+          <select name="destination">
+            <option>Tuscany</option>
+            <option>Amalfi Coast</option>
+            <option>Venice</option>
+            <option>Lake Como</option>
+            <option>Cinque Terre</option>
+            <option>Sicily</option>
+            <option>Puglia</option>
+            <option>Rome</option>
+            <option>Not sure yet</option>
+          </select>
+        </label>
+        <label>Travel dates
+          <input type="text" name="dates" placeholder="For example: June 10 to June 20">
+        </label>
+        <label>Tell me about your dream trip
+          <textarea name="message"></textarea>
+        </label>
+        <button class="btn" type="submit" style="justify-self:start">Send Request</button>
+        <div id="thanks" class="thanks">Thank you! John will be in touch soon.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a href="#home" class="logo">John Doe <span style="color:var(--gold)">Travel</span></a>
+  <p>Romantic getaways in Italy · © 2026 John Doe Travel</p>
+</footer>
+
+</body>
+</html>
