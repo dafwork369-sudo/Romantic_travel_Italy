@@ -4,56 +4,56 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>John Doe Travel | Romantic Getaways in Italy</title>
-<meta name="claude:search" content="Travel agency website for romantic getaways in Italy by advisor John Doe. Browse couple trip ideas, hotel picks and destinations such as Tuscany, the Amalfi Coast, Venice and Lake Como, then send an enquiry form. Clean, elegant cream and rose design.">
+<meta name="claude:search" content="Travel agency website for romantic getaways in Italy by advisor John Doe. Browse couple trip ideas, hotel picks and destinations such as Tuscany, the Amalfi Coast, Venice and Lake Como, then send an enquiry form. Soft neumorphic design with raised cards, rounded corners and rose accents.">
 <style>
   :root {
-    --rose: #b5476b;
-    --wine: #5a1e2e;
-    --cream: #fdf8f3;
-    --gold: #c9a227;
-    --ink: #2b2226;
-    --muted: #6d5f66;
+    --bg: #e0e5ec;
+    --shadow-dark: #a3b1c6;
+    --shadow-light: #ffffff;
+    --text: #3d4a5c;
+    --accent: #9c3d5c;
+    --muted: #6b7789;
+    --raised: 9px 9px 16px var(--shadow-dark), -9px -9px 16px var(--shadow-light);
+    --raised-sm: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
+    --pressed: inset 6px 6px 10px var(--shadow-dark), inset -6px -6px 10px var(--shadow-light);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
-  body { font-family: Georgia, "Times New Roman", serif; color: var(--ink); background: var(--cream); line-height: 1.6; }
+  body { font-family: Georgia, "Times New Roman", serif; color: var(--text); background: var(--bg); line-height: 1.6; }
   h1, h2, h3 { font-weight: normal; line-height: 1.2; }
-  a { color: var(--rose); }
+  a { color: var(--accent); }
   img { max-width: 100%; }
 
-  header { position: sticky; top: 0; z-index: 10; background: rgba(90,30,46,0.97); color: #fff; }
-  nav { max-width: 1100px; margin: auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 14px 24px; gap: 12px; }
-  .logo { font-size: 1.4rem; letter-spacing: 1px; color: #fff; text-decoration: none; }
-  .logo span { color: var(--gold); }
-  nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 18px; }
-  nav a { color: #f5e6ea; text-decoration: none; font-size: 0.95rem; }
-  nav a:hover { color: var(--gold); }
+  header { position: sticky; top: 0; z-index: 10; background: var(--bg); box-shadow: 0 6px 14px var(--shadow-dark); }
+  nav { max-width: 1100px; margin: auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 16px 24px; gap: 12px; }
+  .logo { font-size: 1.4rem; letter-spacing: 1px; color: var(--text); text-decoration: none; }
+  .logo span { color: var(--accent); }
+  nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 14px; }
+  nav a { color: var(--text); text-decoration: none; font-size: 0.95rem; padding: 8px 14px; border-radius: 20px; }
+  nav a:hover { box-shadow: var(--pressed); color: var(--accent); }
 
-  .hero {
-    min-height: 82vh; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; padding: 40px 24px;
-    background: linear-gradient(rgba(60,20,35,0.55), rgba(60,20,35,0.65)),
-      linear-gradient(135deg, #c86b85 0%, #8e3b5b 40%, #3b1a2a 100%);
-  }
-  .hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); margin-bottom: 16px; }
-  .hero p { font-size: 1.15rem; max-width: 640px; margin: 0 auto 28px; color: #f8e9ee; }
-  .btn { display: inline-block; background: var(--gold); color: var(--wine); padding: 12px 28px; border-radius: 30px; text-decoration: none; font-weight: bold; letter-spacing: 0.5px; }
-  .btn:hover { background: #e0b93a; }
+  .hero { min-height: 82vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 40px 24px; }
+  .hero > div { max-width: 760px; padding: 64px 48px; border-radius: 40px; background: var(--bg); box-shadow: var(--raised); }
+  .hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); margin-bottom: 16px; color: var(--text); }
+  .hero p { font-size: 1.15rem; max-width: 620px; margin: 0 auto 28px; color: var(--muted); }
+  .btn { display: inline-block; background: var(--bg); color: var(--accent); padding: 14px 34px; border-radius: 40px; text-decoration: none; font-weight: bold; letter-spacing: 0.5px; box-shadow: var(--raised-sm); border: none; font-family: Arial, sans-serif; }
+  .btn:hover { color: var(--text); }
+  .btn:active { box-shadow: var(--pressed); }
 
   section { padding: 80px 24px; }
   .wrap { max-width: 1100px; margin: auto; }
-  .eyebrow { text-transform: uppercase; letter-spacing: 3px; font-size: 0.8rem; color: var(--rose); margin-bottom: 10px; font-family: Arial, sans-serif; }
-  .section-title { font-size: clamp(1.8rem, 4vw, 2.6rem); color: var(--wine); margin-bottom: 14px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: 3px; font-size: 0.8rem; color: var(--accent); margin-bottom: 10px; font-family: Arial, sans-serif; }
+  .section-title { font-size: clamp(1.8rem, 4vw, 2.6rem); color: var(--text); margin-bottom: 14px; }
   .lead { color: var(--muted); max-width: 680px; margin-bottom: 40px; font-size: 1.05rem; }
-  .alt { background: #fff; }
+  .alt { background: var(--bg); }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 26px; }
-  .card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 22px rgba(90,30,46,0.08); border: 1px solid #f1e3e8; }
-  .alt .card { background: var(--cream); }
-  .card .img { height: 170px; display: flex; align-items: flex-end; padding: 16px; color: #fff; font-size: 1.2rem; }
-  .card .body { padding: 22px; }
-  .card h3 { color: var(--wine); font-size: 1.35rem; margin-bottom: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 34px; }
+  .card { background: var(--bg); border-radius: 28px; overflow: hidden; box-shadow: var(--raised); }
+  .card .img { margin: 14px; height: 170px; border-radius: 20px; display: flex; align-items: flex-end; padding: 16px; color: #fff; font-size: 1.2rem; box-shadow: inset 4px 4px 8px rgba(0,0,0,0.12), inset -4px -4px 8px rgba(255,255,255,0.15); }
+  .card .body { padding: 14px 22px 26px; }
+  .card h3 { color: var(--text); font-size: 1.35rem; margin-bottom: 8px; }
   .card p { color: var(--muted); font-size: 0.97rem; }
-  .tag { display: inline-block; margin-top: 12px; font-family: Arial, sans-serif; font-size: 0.8rem; color: var(--rose); letter-spacing: 1px; text-transform: uppercase; }
+  .tag { display: inline-block; margin-top: 12px; font-family: Arial, sans-serif; font-size: 0.8rem; color: var(--accent); letter-spacing: 1px; text-transform: uppercase; padding: 6px 12px; border-radius: 12px; box-shadow: var(--pressed); }
 
   .g1 { background: linear-gradient(135deg, #e0859f, #8e3b5b); }
   .g2 { background: linear-gradient(135deg, #f0c27a, #c9692e); }
@@ -62,34 +62,37 @@
   .g5 { background: linear-gradient(135deg, #9fd3a6, #2f6b4a); }
   .g6 { background: linear-gradient(135deg, #f3a6a0, #a84a4a); }
 
-  .price { font-family: Arial, sans-serif; color: var(--wine); font-weight: bold; margin-top: 10px; }
-  .stars { color: var(--gold); letter-spacing: 2px; }
+  .price { font-family: Arial, sans-serif; color: var(--accent); font-weight: bold; margin-top: 10px; }
+  .stars { color: #d19a2a; letter-spacing: 2px; }
 
   .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 50px; align-items: center; }
-  .quote { font-size: 1.4rem; font-style: italic; color: var(--wine); border-left: 4px solid var(--gold); padding-left: 22px; }
+  .quote { font-size: 1.4rem; font-style: italic; color: var(--accent); padding: 36px; border-radius: 28px; box-shadow: var(--raised); }
   .bullets { list-style: none; margin-top: 18px; }
   .bullets li { padding: 8px 0 8px 28px; position: relative; color: var(--muted); }
-  .bullets li::before { content: "\2665"; color: var(--rose); position: absolute; left: 0; }
+  .bullets li::before { content: "\2665"; color: var(--accent); position: absolute; left: 0; }
 
-  .dest-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
-  .dest { background: #fff; border-radius: 12px; padding: 20px; border-left: 5px solid var(--rose); box-shadow: 0 4px 14px rgba(0,0,0,0.05); }
-  .dest h3 { color: var(--wine); font-size: 1.15rem; margin-bottom: 4px; }
+  .dest-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px; }
+  .dest { background: var(--bg); border-radius: 24px; padding: 24px; box-shadow: var(--raised); }
+  .dest h3 { color: var(--text); font-size: 1.15rem; margin-bottom: 4px; }
   .dest small { color: var(--muted); font-family: Arial, sans-serif; }
 
-  form { display: grid; gap: 16px; max-width: 620px; }
-  label { font-family: Arial, sans-serif; font-size: 0.9rem; color: var(--muted); display: grid; gap: 6px; }
-  input, select, textarea { font: inherit; padding: 12px 14px; border: 1px solid #e3cfd6; border-radius: 8px; background: #fff; color: var(--ink); }
+  form { display: grid; gap: 22px; max-width: 620px; }
+  label { font-family: Arial, sans-serif; font-size: 0.9rem; color: var(--muted); display: grid; gap: 8px; }
+  input, select, textarea { font: inherit; padding: 14px 18px; border: none; border-radius: 16px; background: var(--bg); color: var(--text); box-shadow: var(--pressed); outline: none; }
+  input:focus, select:focus, textarea:focus { box-shadow: inset 6px 6px 10px var(--shadow-dark), inset -6px -6px 10px var(--shadow-light), 0 0 0 2px var(--accent); }
   textarea { min-height: 120px; resize: vertical; }
   button { cursor: pointer; border: none; font: inherit; }
   .contact-box { display: grid; gap: 14px; font-family: Arial, sans-serif; color: var(--muted); }
-  .contact-box strong { color: var(--wine); }
-  .thanks { display: none; background: #e8f5e9; color: #2e5b33; padding: 14px; border-radius: 8px; }
+  .contact-box strong { color: var(--text); }
+  .thanks { display: none; background: var(--bg); color: #2e7d4f; padding: 16px; border-radius: 16px; box-shadow: var(--pressed); }
 
-  footer { background: var(--wine); color: #f5e6ea; text-align: center; padding: 34px 24px; font-family: Arial, sans-serif; font-size: 0.9rem; }
-  footer .logo { display: block; margin-bottom: 8px; font-family: Georgia, serif; }
+  footer { background: var(--bg); color: var(--muted); text-align: center; padding: 38px 24px; font-family: Arial, sans-serif; font-size: 0.9rem; box-shadow: inset 0 8px 14px var(--shadow-dark); }
+  footer .logo { display: block; margin-bottom: 8px; font-family: Georgia, serif; color: var(--text); }
+  footer .logo span { color: var(--accent); }
 
   @media (max-width: 640px) {
     .hero { min-height: 70vh; }
+    .hero > div { padding: 40px 24px; }
     section { padding: 60px 20px; }
   }
 </style>
@@ -112,7 +115,7 @@
 <!-- HOME -->
 <div class="hero" id="home">
   <div>
-    <p class="eyebrow" style="color:#f0d98a">Romantic travel in Italy</p>
+    <p class="eyebrow">Romantic travel in Italy</p>
     <h1>Your Italian Love Story Starts Here</h1>
     <p>Hand-planned getaways for two. Sunsets over the Amalfi Coast, candlelit dinners in Tuscany, and gondola rides in Venice, all designed around the two of you.</p>
     <a href="#contact" class="btn">Plan Our Escape</a>
@@ -318,7 +321,7 @@
 </section>
 
 <footer>
-  <a href="#home" class="logo">John Doe <span style="color:var(--gold)">Travel</span></a>
+  <a href="#home" class="logo">John Doe <span>Travel</span></a>
   <p>Romantic getaways in Italy · © 2026 John Doe Travel</p>
 </footer>
 
